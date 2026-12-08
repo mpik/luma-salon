@@ -118,6 +118,7 @@
                 <input type="hidden" name="staff_id" :value="staffId ?? ''">
                 <input type="hidden" name="date" :value="date">
                 <input type="hidden" name="time" :value="time">
+                <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
 
                 <div class="grid gap-5 sm:grid-cols-2">
                     <div class="sm:col-span-2"><label class="label">Full name</label><input name="name" value="{{ old('name') }}" class="input" required autocomplete="name"></div>

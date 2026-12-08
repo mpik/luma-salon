@@ -3,6 +3,8 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\AvailabilityController;
+use App\Http\Controllers\CronController;
+use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -10,8 +12,13 @@ use Illuminate\Support\Facades\Route;
 | Public website
 |--------------------------------------------------------------------------
 */
-Route::get('/', fn () => view('welcome'))->name('home');
-Route::get('/booking/manage/{token}', fn () => abort(404))->name('booking.manage');
+Route::get('/', [SiteController::class, 'home'])->name('home');
+Route::get('/book', [SiteController::class, 'book'])->name('book');
+Route::post('/book', [SiteController::class, 'store'])->middleware('throttle:10,1')->name('book.store');
+Route::get('/booking/{token}', [SiteController::class, 'manage'])->name('booking.manage');
+Route::post('/booking/{token}/cancel', [SiteController::class, 'cancel'])->name('booking.cancel');
+Route::post('/booking/{token}/reschedule', [SiteController::class, 'reschedule'])->name('booking.reschedule');
+Route::get('/cron/reminders', [CronController::class, 'reminders'])->middleware('throttle:10,1')->name('cron.reminders');
 
 // JSON availability endpoints for the booking wizard
 Route::prefix('availability')->name('availability.')->middleware('throttle:120,1')->group(function () {
@@ -82,5 +89,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
         Route::put('settings', [Admin\SettingController::class, 'update'])->name('settings.update');
 
         Route::resource('users', Admin\UserController::class)->except(['show', 'destroy']);
+
+        Route::get('website', [Admin\WebsiteController::class, 'edit'])->name('website.edit');
+        Route::post('website/testimonials', [Admin\WebsiteController::class, 'storeTestimonial'])->name('testimonials.store');
+        Route::patch('website/testimonials/{testimonial}', [Admin\WebsiteController::class, 'toggleTestimonial'])->name('testimonials.toggle');
+        Route::delete('website/testimonials/{testimonial}', [Admin\WebsiteController::class, 'destroyTestimonial'])->name('testimonials.destroy');
+        Route::post('website/gallery', [Admin\WebsiteController::class, 'storeImage'])->name('gallery.store');
+        Route::delete('website/gallery/{image}', [Admin\WebsiteController::class, 'destroyImage'])->name('gallery.destroy');
     });
 });
