@@ -26,6 +26,7 @@
         ['Salon settings', 'admin.settings.edit', 'cog', ['owner']],
         ['User accounts', 'admin.users.index', 'shield', ['owner']],
     ];
+    $isActive = fn (string $route) => request()->routeIs(Str::endsWith($route, ['.index', '.edit']) ? Str::beforeLast($route, '.').'.*' : $route);
     $visible = fn ($items) => collect($items)->filter(fn ($i) => in_array($user->role, $i[3]) && Route::has($i[1]));
 @endphp
 <div x-data class="min-h-full">
@@ -41,7 +42,7 @@
         <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-5">
             <div class="space-y-1">
                 @foreach ($visible($nav) as [$label, $route, $icon])
-                    <x-nav-link :href="route($route)" :icon="$icon" :active="request()->routeIs(Str::beforeLast($route, '.').'*') && ($route !== 'admin.dashboard' || request()->routeIs('admin.dashboard'))">{{ $label }}</x-nav-link>
+                    <x-nav-link :href="route($route)" :icon="$icon" :active="$isActive($route)">{{ $label }}</x-nav-link>
                 @endforeach
             </div>
             @if ($visible($setup)->isNotEmpty())
@@ -49,7 +50,7 @@
                     <div class="px-3 pb-2 text-xs font-semibold tracking-wide text-zinc-400 uppercase">Setup</div>
                     <div class="space-y-1">
                         @foreach ($visible($setup) as [$label, $route, $icon])
-                            <x-nav-link :href="route($route)" :icon="$icon" :active="request()->routeIs(Str::beforeLast($route, '.').'*')">{{ $label }}</x-nav-link>
+                            <x-nav-link :href="route($route)" :icon="$icon" :active="$isActive($route)">{{ $label }}</x-nav-link>
                         @endforeach
                     </div>
                 </div>

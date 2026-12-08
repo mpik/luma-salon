@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\AvailabilityController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -10,6 +11,14 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 Route::get('/', fn () => view('welcome'))->name('home');
+Route::get('/booking/manage/{token}', fn () => abort(404))->name('booking.manage');
+
+// JSON availability endpoints for the booking wizard
+Route::prefix('availability')->name('availability.')->middleware('throttle:120,1')->group(function () {
+    Route::get('staff', [AvailabilityController::class, 'staff'])->name('staff');
+    Route::get('dates', [AvailabilityController::class, 'dates'])->name('dates');
+    Route::get('slots', [AvailabilityController::class, 'slots'])->name('slots');
+});
 
 /*
 |--------------------------------------------------------------------------
@@ -29,6 +38,31 @@ Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')-
 */
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(function () {
     Route::get('/', Admin\DashboardController::class)->name('dashboard');
+    Route::get('calendar', Admin\CalendarController::class)->name('calendar');
+
+    // Bookings (stylists see only their own, enforced in the controller)
+    Route::get('bookings', [Admin\BookingController::class, 'index'])->name('bookings.index');
+    Route::get('bookings/create', [Admin\BookingController::class, 'create'])->name('bookings.create');
+    Route::post('bookings', [Admin\BookingController::class, 'store'])->name('bookings.store');
+    Route::get('bookings/{booking}', [Admin\BookingController::class, 'show'])->name('bookings.show');
+    Route::patch('bookings/{booking}/status', [Admin\BookingController::class, 'updateStatus'])->name('bookings.status');
+    Route::get('bookings/{booking}/reschedule', [Admin\BookingController::class, 'editTime'])->name('bookings.reschedule');
+    Route::put('bookings/{booking}/reschedule', [Admin\BookingController::class, 'reschedule'])->name('bookings.reschedule.update');
+
+    // Front desk: customers & checkout
+    Route::middleware('role:owner,receptionist')->group(function () {
+        Route::get('customers', [Admin\CustomerController::class, 'index'])->name('customers.index');
+        Route::get('customers/{customer}', [Admin\CustomerController::class, 'show'])->name('customers.show');
+        Route::put('customers/{customer}', [Admin\CustomerController::class, 'update'])->name('customers.update');
+
+        Route::get('invoices', [Admin\InvoiceController::class, 'index'])->name('invoices.index');
+        Route::get('bookings/{booking}/checkout', [Admin\InvoiceController::class, 'create'])->name('invoices.create');
+        Route::post('bookings/{booking}/checkout', [Admin\InvoiceController::class, 'store'])->name('invoices.store');
+        Route::get('invoices/{invoice}', [Admin\InvoiceController::class, 'show'])->name('invoices.show');
+        Route::get('invoices/{invoice}/print', [Admin\InvoiceController::class, 'print'])->name('invoices.print');
+        Route::post('invoices/{invoice}/payments', [Admin\InvoiceController::class, 'addPayment'])->name('invoices.payments.store');
+        Route::post('invoices/{invoice}/void', [Admin\InvoiceController::class, 'void'])->name('invoices.void');
+    });
 
     // Owner only: salon setup
     Route::middleware('role:owner')->group(function () {
