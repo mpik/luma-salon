@@ -40,4 +40,9 @@ class Service extends Model
 
         return trim(($h ? "{$h}h " : '').($m ? "{$m}m" : ''));
     }
+
+    public function hasBookings(): bool
+    {
+        return BookingItem::where('service_id', $this->id)->exists();
+    }
 }

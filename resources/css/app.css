@@ -34,3 +34,8 @@
     & th { @apply bg-zinc-50 px-4 py-3 text-left text-xs font-semibold tracking-wide text-zinc-500 uppercase; }
     & td { @apply px-4 py-3 text-zinc-700; }
 }
+
+@layer base {
+    input[type='checkbox'], input[type='radio'] { accent-color: var(--color-brand-600); }
+    [x-cloak] { display: none !important; }
+}
