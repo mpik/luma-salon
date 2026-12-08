@@ -1,0 +1,36 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+
+    --color-brand-50: #fdf4f3;
+    --color-brand-100: #fbe6e4;
+    --color-brand-200: #f8d1cd;
+    --color-brand-300: #f2b0a9;
+    --color-brand-400: #e88277;
+    --color-brand-500: #da5c4e;
+    --color-brand-600: #c54234;
+    --color-brand-700: #a53528;
+    --color-brand-800: #882f25;
+    --color-brand-900: #722c24;
+}
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-50 cursor-pointer; }
+@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+@utility btn-secondary { @apply btn border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50; }
+@utility btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+@utility btn-sm { @apply px-3 py-1.5 text-xs; }
+@utility input { @apply block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-xs placeholder:text-zinc-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none; }
+@utility label { @apply mb-1 block text-sm font-medium text-zinc-700; }
+@utility card { @apply rounded-xl border border-zinc-200 bg-white shadow-xs; }
+@utility table-base {
+    @apply min-w-full divide-y divide-zinc-200 text-sm;
+    & th { @apply bg-zinc-50 px-4 py-3 text-left text-xs font-semibold tracking-wide text-zinc-500 uppercase; }
+    & td { @apply px-4 py-3 text-zinc-700; }
+}
