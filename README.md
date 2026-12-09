@@ -1,58 +1,106 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Luma — Salon Booking & Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A complete, production-style booking system for a single hair & beauty salon, built with **Laravel 13, MySQL, Tailwind CSS and Alpine.js**.
+It covers the whole business: a marketing landing page with live online booking, a staff admin panel with calendar and checkout, and SQL-powered business reports.
 
-## About Laravel
+> Portfolio project. "Luma Hair & Beauty" is a fictional salon; all customer data is generated.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Landing page](docs/screenshots/01-landing-hero.png)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### For customers (public website)
+- **Landing page**: services & prices by category, team, reviews, opening hours, location.
+- **4-step online booking**: pick one or more services → stylist (or "any available") → date & time → details.
+- **Real-time availability**: only slots that actually fit are shown (opening hours, stylist shift, time off, holidays, existing bookings, service duration + cleanup buffer, minimum notice).
+- **Confirmation page + email** with a private link to **reschedule or cancel** (until a configurable cut-off, e.g. 12 h before).
+- **Reminder email the day before** (hourly job, idempotent).
+- Mobile-first, spam honeypot, rate limiting.
 
-## Learning Laravel
+### For the salon (admin panel)
+- **Role-based access**: Owner (everything), Receptionist (front desk), Stylist (own schedule only).
+- **Day calendar** with one column per stylist, shifts, time off and live "now" line.
+- **Bookings**: search & filters, walk-in/phone bookings, confirm / complete / no-show / cancel, reschedule, full activity log.
+- **Checkout & invoices**: editable line items, % or fixed discount, tax, **split payments** (card + cash…), partial payments, printable invoice / PDF, void with reason.
+- **Automatic stylist commission** per invoice line (pro-rata after discount).
+- **Customers (CRM)**: visits, lifetime spend, favourite service, no-shows, notes (allergies, preferences).
+- **Setup**: services & categories, staff profiles, weekly schedules with split shifts, time off, opening hours, closed days, booking rules, user accounts, website reviews & gallery.
+- **Audit log**: who changed what (status changes, price edits, voids, logins).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Reports (all calculated in SQL)
+- KPIs with % change vs previous period: revenue, average ticket, completed visits, new clients, **chair utilization**, no-show & cancellation rate, online share.
+- Revenue trend, top services, **new vs returning clients**, **stylist performance & commission**, payment methods, **busiest-times heatmap**, **win-back list** of lapsed regulars.
+- CSV export for every table.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Screenshots
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| | |
+|---|---|
+| ![Booking](docs/screenshots/04-booking-time.png) | ![Dashboard](docs/screenshots/05-dashboard.png) |
+| ![Calendar](docs/screenshots/06-calendar.png) | ![Reports](docs/screenshots/07-reports.png) |
+| ![Checkout](docs/screenshots/10-checkout.png) | ![Invoice](docs/screenshots/11-invoice.png) |
+| ![Staff schedule](docs/screenshots/09-staff-schedule.png) | ![Mobile booking](docs/screenshots/12-mobile-booking.png) |
 
-## Agentic Development
+## Technical highlights
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- **No double bookings, even under concurrency.** `BookingService` re-checks the slot inside a DB transaction after locking the stylist row (`SELECT … FOR UPDATE`), so two people clicking the same slot at the same second can't both win.
+- **Availability engine** (`app/Services/AvailabilityService.php`): eligible stylists for a multi-service booking in one `GROUP BY … HAVING COUNT(DISTINCT service_id) = n` query; all busy intervals (bookings + time off) in one `UNION ALL` query; classic interval-overlap test `A.start < B.end AND A.end > B.start`.
+- **Reports** (`app/Services/ReportService.php`): conditional aggregation (`SUM(status = 'completed')`), derived tables for first-visit cohorts, `TIMESTAMPDIFF` for utilization, `DATE_FORMAT` bucketing with zero-filled series, `NOT EXISTS` for the win-back list. No N+1 queries.
+- **Price snapshots**: booking and invoice lines store the name/price at the time of sale, so changing a price never rewrites history.
+- **Shared-hosting friendly**: no queue worker, no Redis, no symlinks; uploads go to `public/uploads`; reminders can be triggered by any external cron service hitting a secret URL.
+- **Tested**: 29 feature tests (PHPUnit, real MySQL) covering slot calculation, overlaps, time off, notice period, concurrency guard, reschedule, checkout maths, split payments, permissions, public booking, cancellation cut-off, reminders and report totals.
+
+## Database
+
+20 tables, normalized, with foreign keys and indexes for the hot queries (`bookings(staff_id, start_at, end_at)` for overlap checks, `bookings(start_at, status)` for calendar and reports).
+
+![ERD](docs/erd.png)
+
+## Run locally
+
+Requirements: PHP 8.3+, Composer, MySQL 8 / MariaDB 10.6+, Node 20+.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install && npm run build
+cp .env.example .env && php artisan key:generate
+# set DB_DATABASE / DB_USERNAME / DB_PASSWORD in .env
+php artisan migrate --seed        # base setup + ~13 months of demo data
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Open http://localhost:8000. Admin: http://localhost:8000/login
 
-## Contributing
+| Role | Email | Password |
+|---|---|---|
+| Owner | owner@lumasalon.test | password |
+| Receptionist | frontdesk@lumasalon.test | password |
+| Stylist | maya@lumasalon.test | password |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+For a real salon set `SALON_DEMO_MODE=false` and seed only the base setup: `php artisan db:seed --class=SalonSeeder`.
 
-## Code of Conduct
+Run the tests (uses a separate `salon_test` MySQL database, see `phpunit.xml`):
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan test
+```
 
-## Security Vulnerabilities
+## Scheduled jobs
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+- With cron: `* * * * * php artisan schedule:run` (sends reminders hourly).
+- Without cron (shared hosting): set `SALON_CRON_KEY` in `.env` and let a free service such as cron-job.org call `https://your-site/cron/reminders?key=YOUR_KEY` every hour.
 
-## License
+## Project structure
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```
+app/Services/AvailabilityService.php   free-slot calculation
+app/Services/BookingService.php        create / reschedule / cancel with locking
+app/Services/ReportService.php         all report SQL
+app/Services/Notifier.php              emails + email_logs
+app/Http/Controllers/SiteController.php        public site & self-service
+app/Http/Controllers/Admin/*                   admin panel
+resources/js/booking.js                booking wizard (Alpine.js)
+resources/views/booking/_wizard.blade.php      wizard UI shared by site & admin
+database/seeders/DemoDataSeeder.php    realistic demo history
+tests/Feature/*                        feature tests
+```
