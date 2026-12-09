@@ -9,8 +9,8 @@
 <body class="h-full font-sans antialiased">
 <div class="grid min-h-full lg:grid-cols-2">
     <div class="relative hidden overflow-hidden bg-zinc-900 lg:block">
-        <img src="{{ asset('images/hero.jpg') }}" alt="" class="absolute inset-0 size-full object-cover opacity-60">
-        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-900/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-600 via-brand-800 to-zinc-950"></div>
+        <svg class="absolute inset-0 size-full opacity-15" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" fill="none"><circle cx="480" cy="140" r="220" stroke="white"/><circle cx="480" cy="140" r="160" stroke="white"/><circle cx="480" cy="140" r="100" stroke="white"/><circle cx="80" cy="720" r="260" stroke="white"/></svg>
         <div class="relative flex h-full flex-col justify-end p-12 text-white">
             <div class="font-display text-4xl font-semibold">{{ \App\Models\Setting::get('salon_name') }}</div>
             <p class="mt-3 max-w-md text-zinc-300">Bookings, schedules, payments and reports for your salon, all in one place.</p>

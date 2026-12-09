@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\DB;
 /**
  * Business reports. Every number is calculated in SQL (aggregates, CASE, joins,
  * derived tables) so pages stay fast even with years of bookings.
- * Revenue = paid invoices; operational counts = bookings.
+ * Revenue = paid invoices net of discounts (line items get their pro-rata share);
+ * operational counts = bookings.
  */
 class ReportService
 {
@@ -115,7 +116,7 @@ class ReportService
             ->leftJoin('service_categories AS c', 'c.id', '=', 's.category_id')
             ->where('i.status', 'paid')
             ->whereBetween('i.issued_at', [$this->from, $this->to])
-            ->selectRaw('ii.description AS service, c.name AS category, SUM(ii.qty) AS sold, SUM(ii.line_total) AS revenue, ROUND(AVG(ii.unit_price), 2) AS avg_price')
+            ->selectRaw('ii.description AS service, c.name AS category, SUM(ii.qty) AS sold, ROUND(SUM(ii.line_total * (i.subtotal - i.discount) / NULLIF(i.subtotal, 0)), 2) AS revenue, ROUND(AVG(ii.unit_price), 2) AS avg_price')
             ->groupBy('ii.description', 'c.name')
             ->orderByDesc('revenue')
             ->limit($limit)->get()->all();
@@ -131,7 +132,7 @@ class ReportService
             ->join('invoices AS i', 'i.id', '=', 'ii.invoice_id')
             ->where('i.status', 'paid')
             ->whereBetween('i.issued_at', [$this->from, $this->to])
-            ->selectRaw('ii.staff_id, SUM(ii.line_total) AS revenue, SUM(ii.commission_amount) AS commission, COUNT(DISTINCT i.id) AS tickets')
+            ->selectRaw('ii.staff_id, ROUND(SUM(ii.line_total * (i.subtotal - i.discount) / NULLIF(i.subtotal, 0)), 2) AS revenue, SUM(ii.commission_amount) AS commission, COUNT(DISTINCT i.id) AS tickets')
             ->groupBy('ii.staff_id');
 
         $ops = DB::table('bookings')
