@@ -21,7 +21,7 @@
         <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
             <a href="{{ route('home') }}" class="flex items-center gap-2">
                 <span class="grid size-9 place-items-center rounded-full bg-brand-600 font-display text-lg font-semibold text-white">L</span>
-                <span class="font-display text-lg font-semibold tracking-tight">{{ $s('salon_name') }}</span>
+                <span class="hidden font-display text-lg font-semibold tracking-tight whitespace-nowrap sm:inline">{{ $s('salon_name') }}</span>
             </a>
             <nav class="hidden items-center gap-8 text-sm font-medium text-zinc-600 md:flex">
                 <a href="{{ route('home') }}#services" class="hover:text-zinc-900">Services</a>
@@ -30,7 +30,7 @@
                 <a href="{{ route('home') }}#visit" class="hover:text-zinc-900">Visit</a>
             </nav>
             <div class="flex items-center gap-2">
-                <a href="{{ route('book') }}" class="btn-primary rounded-full px-5">Book now</a>
+                <a href="{{ route('book') }}" class="btn-primary rounded-full px-5 whitespace-nowrap">Book now</a>
                 <button @click="open = !open" class="p-2 md:hidden"><x-icon name="menu" class="size-6" /></button>
             </div>
         </div>

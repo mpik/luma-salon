@@ -40,6 +40,11 @@ class ReportsTest extends TestCase
             ->count();
 
         $this->assertSame(0, $overlaps);
+
+        $duringTimeOff = DB::table('bookings AS b')
+            ->join('staff_time_off AS t', fn ($j) => $j->on('t.staff_id', '=', 'b.staff_id')->on('b.start_at', '<', 't.end_at')->on('b.end_at', '>', 't.start_at'))
+            ->where('b.status', '!=', 'cancelled')->count();
+        $this->assertSame(0, $duringTimeOff);
     }
 
     public function test_owner_can_view_reports_and_download_csv(): void

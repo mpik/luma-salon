@@ -46,6 +46,11 @@ class DemoDataSeeder extends Seeder
         $end = CarbonImmutable::today()->addDays(14);
         $invoiceSeq = [];
 
+        // Upcoming vacation for Sofia; no appointments are generated inside it.
+        $vacation = [CarbonImmutable::today()->addDays(9), CarbonImmutable::today()->addDays(11)];
+        $sofia = $staff->firstWhere('name', 'Sofia Martins');
+        $sofia?->timeOff()->create(['start_at' => $vacation[0]->setTime(9, 0), 'end_at' => $vacation[1]->setTime(21, 0), 'reason' => 'Vacation']);
+
         for ($day = $start; $day->lte($end); $day = $day->addDay()) {
             $h = $hours[$day->dayOfWeek];
             if ($h->is_closed) {
@@ -65,7 +70,7 @@ class DemoDataSeeder extends Seeder
 
             foreach ($staff as $member) {
                 $shift = $member->schedules->firstWhere('weekday', $day->dayOfWeek);
-                if (! $shift) {
+                if (! $shift || ($member->is($sofia) && $day->betweenIncluded($vacation[0], $vacation[1]))) {
                     continue;
                 }
                 $cursor = $day->setTimeFromTimeString(max($shift->start_time, $h->open_time));
@@ -122,10 +127,6 @@ class DemoDataSeeder extends Seeder
                 }
             }
         }
-
-        // A few upcoming time-off entries
-        $sofia = $staff->firstWhere('name', 'Sofia Martins');
-        $sofia?->timeOff()->create(['start_at' => CarbonImmutable::today()->addDays(9)->setTime(9, 0), 'end_at' => CarbonImmutable::today()->addDays(11)->setTime(21, 0), 'reason' => 'Vacation']);
 
         $this->testimonials();
     }
