@@ -1,10 +1,10 @@
 @php
     $sym = \App\Models\Setting::get('currency_symbol');
     $q = ['from' => $report->from()->toDateString(), 'to' => $report->to()->toDateString()];
-    $brand = '#c54234';
+    $brand = '#2557e8';
     $maxHeat = max(1, collect($heatmap)->flatten()->max() ?? 1);
     $heatHours = range(9, 19);
-    $ramp = ['#fdf4f3', '#fbe6e4', '#f8d1cd', '#f2b0a9', '#e88277', '#da5c4e', '#c54234', '#a53528'];
+    $ramp = ['#f4f7ff', '#e3ebff', '#c9d8ff', '#a3bdfd', '#7499f8', '#4a76f0', '#2557e8', '#1d45cc'];
 @endphp
 <x-admin-layout title="Reports">
     <x-page-header title="Reports" :subtitle="$report->from()->format('M j, Y').' – '.$report->to()->format('M j, Y')">
@@ -12,10 +12,10 @@
             <form class="flex flex-wrap items-center gap-2" x-data>
                 @foreach ([7 => '7D', 30 => '30D', 90 => '90D', 180 => '6M'] as $days => $label)
                     <a href="{{ route('admin.reports.index', ['from' => today()->subDays($days - 1)->toDateString(), 'to' => today()->toDateString()]) }}"
-                       @class(['rounded-lg px-3 py-1.5 text-sm font-medium', 'bg-zinc-900 text-white' => $report->from()->isSameDay(today()->subDays($days - 1)) && $report->to()->isSameDay(today()), 'bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50' => ! ($report->from()->isSameDay(today()->subDays($days - 1)) && $report->to()->isSameDay(today()))])>{{ $label }}</a>
+                       @class(['rounded-full px-3.5 py-1.5 text-sm', 'bg-brand-600 text-white' => $report->from()->isSameDay(today()->subDays($days - 1)) && $report->to()->isSameDay(today()), 'bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50' => ! ($report->from()->isSameDay(today()->subDays($days - 1)) && $report->to()->isSameDay(today()))])>{{ $label }}</a>
                 @endforeach
                 <input type="date" name="from" value="{{ $q['from'] }}" class="input w-36 py-1.5">
-                <span class="text-zinc-400">–</span>
+                <span class="text-zinc-500">–</span>
                 <input type="date" name="to" value="{{ $q['to'] }}" class="input w-36 py-1.5">
                 <button class="btn-secondary py-1.5">Apply</button>
             </form>
@@ -23,7 +23,7 @@
     </x-page-header>
 
     {{-- KPIs --}}
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <x-kpi label="Revenue" :value="money($kpis['revenue'], 0)" :current="$kpis['revenue']" :previous="$previous['revenue']" />
         <x-kpi label="Average ticket" :value="money($kpis['avg_ticket'])" :current="$kpis['avg_ticket']" :previous="$previous['avg_ticket']" />
         <x-kpi label="Completed appointments" :value="number_format($kpis['completed'])" :current="$kpis['completed']" :previous="$previous['completed']" />
@@ -43,7 +43,7 @@
         <div class="h-72"><canvas data-chart="{{ json_encode(['type' => count($revenue) > 45 ? 'bar' : 'line', 'format' => 'money', 'currency' => $sym, 'labels' => array_column($revenue, 'label'), 'series' => [['name' => 'Revenue', 'color' => $brand, 'data' => array_column($revenue, 'revenue')]]]) }}" aria-label="Revenue over time"></canvas></div>
     </div>
 
-    <div class="mt-6 grid gap-6 xl:grid-cols-2">
+    <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
         {{-- Top services --}}
         <div class="card p-6">
             <div class="mb-4 flex items-center justify-between">
@@ -56,7 +56,7 @@
         {{-- New vs returning --}}
         <div class="card p-6">
             <h2 class="mb-4 font-semibold">New vs returning clients</h2>
-            <div class="h-72"><canvas data-chart="{{ json_encode(['type' => 'bar', 'stacked' => true, 'labels' => array_map(fn ($r) => date('M Y', strtotime($r->month.'-01')), $clients), 'series' => [['name' => 'Returning', 'color' => '#257de0', 'data' => array_map('intval', array_column($clients, 'returning_clients'))], ['name' => 'New', 'color' => '#f47230', 'data' => array_map('intval', array_column($clients, 'new_clients'))]]]) }}" aria-label="New vs returning clients"></canvas></div>
+            <div class="h-72"><canvas data-chart="{{ json_encode(['type' => 'bar', 'stacked' => true, 'labels' => array_map(fn ($r) => date('M Y', strtotime($r->month.'-01')), $clients), 'series' => [['name' => 'Returning', 'color' => '#2557e8', 'data' => array_map('intval', array_column($clients, 'returning_clients'))], ['name' => 'New', 'color' => '#f47230', 'data' => array_map('intval', array_column($clients, 'new_clients'))]]]) }}" aria-label="New vs returning clients"></canvas></div>
         </div>
     </div>
 
@@ -79,7 +79,7 @@
                                 <span class="w-20 text-right tabular-nums">{{ money($s->revenue, 0) }}</span>
                             </div>
                         </td>
-                        <td class="tabular-nums">{{ money($s->commission) }} <span class="text-xs text-zinc-400">({{ (float) $s->commission_rate }}%)</span></td>
+                        <td class="tabular-nums">{{ money($s->commission) }} <span class="text-xs text-zinc-500">({{ (float) $s->commission_rate }}%)</span></td>
                         <td class="tabular-nums">{{ $s->completed }}</td>
                         <td class="tabular-nums">{{ money($s->avg_ticket) }}</td>
                         <td class="tabular-nums">{{ $s->unique_clients }}</td>
@@ -91,14 +91,14 @@
         </table>
     </div>
 
-    <div class="mt-6 grid gap-6 xl:grid-cols-3">
+    <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
         {{-- Busiest times heatmap --}}
         <div class="card p-6 xl:col-span-2">
             <h2 class="font-semibold">Busiest times</h2>
             <p class="mb-4 text-sm text-zinc-500">Appointments starting in each hour. Use it to plan staffing and off-peak promotions.</p>
             <div class="overflow-x-auto">
                 <table class="w-full border-separate border-spacing-0.5 text-xs">
-                    <thead><tr><th></th>@foreach ($heatHours as $h)<th class="pb-1 font-normal text-zinc-400">{{ date('ga', mktime($h, 0)) }}</th>@endforeach</tr></thead>
+                    <thead><tr><th></th>@foreach ($heatHours as $h)<th class="pb-1 font-normal text-zinc-500">{{ date('ga', mktime($h, 0)) }}</th>@endforeach</tr></thead>
                     <tbody>
                         @foreach ([2, 3, 4, 5, 6, 0] as $d)
                             <tr>
@@ -114,7 +114,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="mt-3 flex items-center gap-2 text-xs text-zinc-400">Fewer <span class="flex">@foreach ($ramp as $c)<span class="h-2.5 w-5" style="background: {{ $c }}"></span>@endforeach</span> More</div>
+            <div class="mt-3 flex items-center gap-2 text-xs text-zinc-500">Fewer <span class="flex">@foreach ($ramp as $c)<span class="h-2.5 w-5" style="background: {{ $c }}"></span>@endforeach</span> More</div>
         </div>
 
         {{-- Payment methods --}}
@@ -127,7 +127,7 @@
             <div class="space-y-4">
                 @foreach ($payments as $p)
                     <div>
-                        <div class="mb-1 flex justify-between text-sm"><span>{{ \App\Models\Payment::METHODS[$p->method] }} <span class="text-zinc-400">· {{ $p->count }}</span></span><span class="font-medium tabular-nums">{{ money($p->total, 0) }} <span class="text-xs font-normal text-zinc-400">{{ round($p->total / $payTotal * 100) }}%</span></span></div>
+                        <div class="mb-1 flex justify-between text-sm"><span>{{ \App\Models\Payment::METHODS[$p->method] }} <span class="text-zinc-500">· {{ $p->count }}</span></span><span class="font-medium tabular-nums">{{ money($p->total, 0) }} <span class="text-xs font-normal text-zinc-500">{{ round($p->total / $payTotal * 100) }}%</span></span></div>
                         <div class="h-2 rounded-full bg-zinc-100"><div class="h-2 rounded-full bg-brand-600" style="width: {{ $p->total / $payTotal * 100 }}%"></div></div>
                     </div>
                 @endforeach
@@ -150,7 +150,7 @@
                         <td class="font-medium text-zinc-900">{{ $c->name }}</td><td class="text-zinc-500">{{ $c->phone }} {{ $c->email ? '· '.$c->email : '' }}</td><td>{{ $c->visits }}</td><td>{{ \Carbon\Carbon::parse($c->last_visit)->diffForHumans() }}</td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="py-6 text-center text-zinc-400">Nobody to win back. 🎉</td></tr>
+                    <tr><td colspan="4" class="py-6 text-center text-zinc-500">Nobody to win back. 🎉</td></tr>
                 @endforelse
             </tbody>
         </table>

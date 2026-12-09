@@ -5,7 +5,7 @@
     <form method="POST" action="{{ $account->exists ? route('admin.users.update', $account) : route('admin.users.store') }}" class="card max-w-2xl space-y-5 p-6" x-data="{ role: '{{ old('role', $account->role) }}' }">
         @csrf
         @if ($account->exists) @method('PUT') @endif
-        <div class="grid gap-5 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div><label class="label">Name</label><input name="name" value="{{ old('name', $account->name) }}" class="input" required></div>
             <div><label class="label">Email</label><input name="email" type="email" value="{{ old('email', $account->email) }}" class="input" required></div>
             <div>

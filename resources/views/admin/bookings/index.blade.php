@@ -32,7 +32,7 @@
                         <td><x-badge :color="$b->statusColor()">{{ ucfirst(str_replace('_', '-', $b->status)) }}</x-badge></td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="py-10 text-center text-zinc-400">No bookings match your filters.</td></tr>
+                    <tr><td colspan="7" class="py-10 text-center text-zinc-500">No bookings match your filters.</td></tr>
                 @endforelse
             </tbody>
         </table>

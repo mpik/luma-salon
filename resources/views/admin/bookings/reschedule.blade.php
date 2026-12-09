@@ -4,7 +4,7 @@
             'services' => $servicesJson, 'preselected' => $booking->items->pluck('service_id'), 'ignore' => $booking->id,
             'currency' => \App\Models\Setting::get('currency_symbol'), 'isAdmin' => true,
             'endpoints' => ['staff' => route('availability.staff'), 'dates' => route('availability.dates'), 'slots' => route('availability.slots')],
-        ]) }})" x-init="staffId = {{ $booking->staff_id }}; goToStaff().then(() => chooseStaff({{ $booking->staff_id }}))" class="grid gap-6 lg:grid-cols-3">
+        ]) }})" x-init="staffId = {{ $booking->staff_id }}; goToStaff().then(() => chooseStaff({{ $booking->staff_id }}))" class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-4 lg:col-span-2">
             <div class="card flex flex-wrap items-center gap-3 p-4 text-sm">
                 <span class="text-zinc-500">Stylist:</span>
@@ -13,7 +13,7 @@
                     <button type="button" @click="chooseStaff(s.id)" class="rounded-full border px-3 py-1" :class="staffId === s.id ? 'border-brand-600 bg-brand-50 text-brand-700' : 'border-zinc-200'" x-text="s.name"></button>
                 </template>
             </div>
-            <div class="grid gap-6 md:grid-cols-2">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div class="card p-4">
                     <div class="mb-3 flex items-center justify-between">
                         <button type="button" @click="shiftMonth(-1)" :disabled="!canGoBack" class="rounded-lg p-1.5 hover:bg-zinc-100 disabled:opacity-30"><x-icon name="chevron-left" class="size-4" /></button>
@@ -30,7 +30,7 @@
                     <template x-for="s in slots" :key="s.time">
                         <button type="button" @click="time = s.time" class="rounded-lg border py-2 text-sm font-medium" :class="time === s.time ? 'border-brand-600 bg-brand-600 text-white' : 'border-zinc-200 bg-white hover:border-brand-400'" x-text="s.label"></button>
                     </template>
-                    <p x-show="!date" class="col-span-3 text-sm text-zinc-400">Pick a date.</p>
+                    <p x-show="!date" class="col-span-3 text-sm text-zinc-500">Pick a date.</p>
                 </div>
             </div>
         </div>

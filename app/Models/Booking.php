@@ -59,7 +59,7 @@ class Booking extends Model
     {
         return match ($this->status) {
             'pending' => 'amber',
-            'confirmed' => 'sky',
+            'confirmed' => 'brand',
             'completed' => 'emerald',
             'no_show' => 'rose',
             'cancelled' => 'zinc',

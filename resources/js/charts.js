@@ -9,7 +9,7 @@ Chart.register(BarController, BarElement, LineController, LineElement, PointElem
 const INK = '#71717a';
 const GRID = '#f4f4f5';
 
-Chart.defaults.font.family = "'Inter Variable', ui-sans-serif, system-ui, sans-serif";
+Chart.defaults.font.family = "'Outfit Variable', ui-sans-serif, system-ui, sans-serif";
 Chart.defaults.font.size = 12;
 Chart.defaults.color = INK;
 

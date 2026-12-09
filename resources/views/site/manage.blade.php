@@ -20,11 +20,11 @@
             </div>
             <ul class="mt-8 divide-y divide-zinc-100 border-y border-zinc-100 text-sm">
                 @foreach ($booking->items as $item)
-                    <li class="flex justify-between py-3"><span>{{ $item->service_name }} <span class="text-zinc-400">· {{ minutes_label($item->duration_min) }}</span></span><span class="tabular-nums">{{ money($item->price) }}</span></li>
+                    <li class="flex justify-between py-3"><span>{{ $item->service_name }} <span class="text-zinc-500">· {{ minutes_label($item->duration_min) }}</span></span><span class="tabular-nums">{{ money($item->price) }}</span></li>
                 @endforeach
                 <li class="flex justify-between py-3 font-semibold"><span>Total (pay at the salon)</span><span class="tabular-nums">{{ money($booking->total()) }}</span></li>
             </ul>
-            <div class="mt-6 flex items-start gap-3 text-sm text-zinc-600"><x-icon name="map-pin" class="size-5 shrink-0 text-zinc-400" /> {{ \App\Models\Setting::get('address') }}</div>
+            <div class="mt-6 flex items-start gap-3 text-sm text-zinc-600"><x-icon name="map-pin" class="size-5 shrink-0 text-zinc-500" /> {{ \App\Models\Setting::get('address') }}</div>
 
             @if ($canChange)
                 <div class="mt-8 border-t border-zinc-100 pt-8" x-data="{ mode: null }">
@@ -68,7 +68,7 @@
                                         <button type="button" @click="time = s.time" class="rounded-lg border py-2 text-sm font-medium" :class="time === s.time ? 'border-brand-600 bg-brand-600 text-white' : 'border-zinc-200 hover:border-brand-400'" x-text="s.label"></button>
                                     </template>
                                 </div>
-                                <p x-show="!date" class="text-sm text-zinc-400">Pick a new date with {{ $booking->staff->name }}.</p>
+                                <p x-show="!date" class="text-sm text-zinc-500">Pick a new date with {{ $booking->staff->name }}.</p>
                                 <button x-show="time" class="btn-primary mt-4 w-full">Move to <span x-text="dateLabel + ', ' + timeLabel"></span></button>
                             </form>
                         </div>

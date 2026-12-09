@@ -1,41 +1,78 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/outfit';
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+    --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
 
-    --color-brand-50: #fdf4f3;
-    --color-brand-100: #fbe6e4;
-    --color-brand-200: #f8d1cd;
-    --color-brand-300: #f2b0a9;
-    --color-brand-400: #e88277;
-    --color-brand-500: #da5c4e;
-    --color-brand-600: #c54234;
-    --color-brand-700: #a53528;
-    --color-brand-800: #882f25;
-    --color-brand-900: #722c24;
+    /* Accent: calm product blue */
+    --color-brand-50: #eef4ff;
+    --color-brand-100: #dce8ff;
+    --color-brand-200: #bfd4ff;
+    --color-brand-300: #93b6fd;
+    --color-brand-400: #608ef9;
+    --color-brand-500: #3b6cf5;
+    --color-brand-600: #2557e8;
+    --color-brand-700: #1d45cc;
+    --color-brand-800: #1e3aa5;
+    --color-brand-900: #1e3582;
+
+    /* App canvas */
+    --color-canvas: #f2f3f5;
+
+    --shadow-panel: 0 0 0 1px rgb(15 23 42 / 0.04), 0 1px 2px rgb(15 23 42 / 0.04);
+    --shadow-float: 0 0 0 1px rgb(15 23 42 / 0.05), 0 8px 24px -8px rgb(15 23 42 / 0.12);
 }
 
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-50 cursor-pointer; }
-@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
-@utility btn-secondary { @apply btn border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50; }
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap cursor-pointer select-none;
+    transition-property: background-color, color, box-shadow, scale;
+    transition-duration: 150ms;
+    &:active:not(:disabled) { scale: 0.97; }
+    &:focus-visible { @apply outline-none ring-2 ring-brand-500 ring-offset-2; }
+    &:disabled { @apply opacity-50 cursor-not-allowed; }
+}
+@utility btn-primary { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700; }
+@utility btn-secondary { @apply btn bg-white text-zinc-800 ring-1 ring-zinc-200 hover:bg-zinc-50; }
 @utility btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
 @utility btn-sm { @apply px-3 py-1.5 text-xs; }
-@utility input { @apply block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 shadow-xs placeholder:text-zinc-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none; }
-@utility label { @apply mb-1 block text-sm font-medium text-zinc-700; }
-@utility card { @apply rounded-xl border border-zinc-200 bg-white shadow-xs; }
+@utility chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50 hover:text-zinc-900;
+    transition-property: background-color, color;
+    transition-duration: 150ms;
+}
+@utility chip-active { @apply chip bg-brand-50 text-brand-700 ring-brand-100 hover:bg-brand-50 hover:text-brand-700; }
+@utility input {
+    @apply block w-full rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 focus:outline-none;
+    transition-property: border-color, box-shadow;
+    transition-duration: 150ms;
+}
+@utility label { @apply mb-1.5 block text-sm font-medium text-zinc-700; }
+@utility card { @apply rounded-3xl bg-white; box-shadow: var(--shadow-panel); }
+@utility panel { @apply rounded-3xl bg-white p-6; box-shadow: var(--shadow-panel); }
+@utility tile { @apply rounded-2xl bg-white p-4 ring-1 ring-zinc-200/70; }
+@utility eyebrow { @apply text-xs font-medium tracking-[0.08em] text-zinc-500 uppercase; }
 @utility table-base {
-    @apply min-w-full divide-y divide-zinc-200 text-sm;
-    & th { @apply bg-zinc-50 px-4 py-3 text-left text-xs font-semibold tracking-wide text-zinc-500 uppercase; }
-    & td { @apply px-4 py-3 text-zinc-700; }
+    @apply min-w-full text-sm;
+    & th { @apply border-b border-zinc-100 px-4 py-3 text-left text-xs font-medium text-zinc-500; }
+    & td { @apply border-b border-zinc-100 px-4 py-3.5 text-zinc-700; }
+    & tbody tr:last-child td { @apply border-b-0; }
+    & tbody tr { transition: background-color 120ms; }
+    & tbody tr:hover { @apply bg-zinc-50/70; }
 }
 
 @layer base {
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
     input[type='checkbox'], input[type='radio'] { accent-color: var(--color-brand-600); }
     [x-cloak] { display: none !important; }
+    button:not(:disabled), [role='button'] { cursor: pointer; }
+    a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
 }

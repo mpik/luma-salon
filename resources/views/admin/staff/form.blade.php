@@ -2,14 +2,14 @@
     <x-page-header :title="$member->exists ? $member->name : 'Add staff member'" :subtitle="$member->title" />
     <x-errors />
 
-    <div class="grid gap-6 xl:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <form method="POST" action="{{ $member->exists ? route('admin.staff.update', $member) : route('admin.staff.store') }}" class="space-y-6 xl:col-span-2">
             @csrf
             @if ($member->exists) @method('PUT') @endif
 
             <div class="card p-6">
                 <h2 class="mb-4 font-semibold">Profile</h2>
-                <div class="grid gap-5 sm:grid-cols-2">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div><label class="label">Full name</label><input name="name" value="{{ old('name', $member->name) }}" class="input" required></div>
                     <div><label class="label">Title</label><input name="title" value="{{ old('title', $member->title) }}" class="input" placeholder="Senior Stylist"></div>
                     <div class="sm:col-span-2"><label class="label">Short bio (website)</label><textarea name="bio" rows="2" class="input">{{ old('bio', $member->bio) }}</textarea></div>
@@ -38,10 +38,10 @@
                             </label>
                             <div class="flex items-center gap-2" x-show="on">
                                 <input type="time" name="schedule[{{ $d }}][start]" value="{{ $default['start'] }}" class="input w-32">
-                                <span class="text-zinc-400">to</span>
+                                <span class="text-zinc-500">to</span>
                                 <input type="time" name="schedule[{{ $d }}][end]" value="{{ $default['end'] }}" class="input w-32">
                             </div>
-                            <span x-show="!on" class="text-sm text-zinc-400">Day off</span>
+                            <span x-show="!on" class="text-sm text-zinc-500">Day off</span>
                             @if ($salon?->is_closed)<span class="text-xs text-amber-600">Salon closed</span>@endif
                         </div>
                     @endforeach
@@ -51,10 +51,10 @@
             <div class="card p-6">
                 <h2 class="font-semibold">Services offered</h2>
                 @php $selected = old('service_ids', $member->exists ? $member->services->pluck('id')->all() : []); @endphp
-                <div class="mt-4 grid gap-6 sm:grid-cols-3">
+                <div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-3">
                     @foreach ($categories as $cat)
                         <div>
-                            <div class="mb-2 text-xs font-semibold tracking-wide text-zinc-400 uppercase">{{ $cat->name }}</div>
+                            <div class="mb-2 text-xs font-semibold tracking-wide text-zinc-500 uppercase">{{ $cat->name }}</div>
                             <div class="space-y-1.5">
                                 @foreach ($cat->services as $svc)
                                     <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="service_ids[]" value="{{ $svc->id }}" @checked(in_array($svc->id, $selected)) class="rounded border-zinc-300 text-brand-600"> {{ $svc->name }}</label>
@@ -83,10 +83,10 @@
                                     <div class="font-medium">{{ $off->start_at->format('M j, g:i A') }} – {{ $off->end_at->isSameDay($off->start_at) ? $off->end_at->format('g:i A') : $off->end_at->format('M j, g:i A') }}</div>
                                     <div class="text-xs text-zinc-500">{{ $off->reason ?: 'No reason given' }}</div>
                                 </div>
-                                <form method="POST" action="{{ route('admin.staff.time-off.destroy', [$member, $off]) }}">@csrf @method('DELETE')<button class="text-zinc-400 hover:text-rose-600"><x-icon name="x" class="size-4" /></button></form>
+                                <form method="POST" action="{{ route('admin.staff.time-off.destroy', [$member, $off]) }}">@csrf @method('DELETE')<button class="text-zinc-500 hover:text-rose-600"><x-icon name="x" class="size-4" /></button></form>
                             </div>
                         @empty
-                            <p class="text-sm text-zinc-400">No upcoming time off.</p>
+                            <p class="text-sm text-zinc-500">No upcoming time off.</p>
                         @endforelse
                     </div>
                     <form method="POST" action="{{ route('admin.staff.time-off.store', $member) }}" class="mt-5 space-y-3 border-t border-zinc-100 pt-5">

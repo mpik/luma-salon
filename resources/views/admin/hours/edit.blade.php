@@ -2,7 +2,7 @@
     <x-page-header title="Opening hours" subtitle="Regular weekly hours and special closing days." />
     <x-errors />
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <form method="POST" action="{{ route('admin.hours.update') }}" class="card p-6 lg:col-span-2">
             @csrf @method('PUT')
             <div class="divide-y divide-zinc-100">
@@ -14,7 +14,7 @@
                         </label>
                         <div class="flex items-center gap-2" x-show="open">
                             <input type="time" name="hours[{{ $d }}][open]" value="{{ substr($h?->open_time ?? '09:00', 0, 5) }}" class="input w-32">
-                            <span class="text-zinc-400">to</span>
+                            <span class="text-zinc-500">to</span>
                             <input type="time" name="hours[{{ $d }}][close]" value="{{ substr($h?->close_time ?? '18:00', 0, 5) }}" class="input w-32">
                         </div>
                         <x-badge x-show="!open">Closed</x-badge>
@@ -31,10 +31,10 @@
                 @forelse ($holidays as $holiday)
                     <div class="flex items-center justify-between rounded-lg bg-zinc-50 px-3 py-2 text-sm">
                         <div><div class="font-medium">{{ $holiday->closure_date->format('D, M j, Y') }}</div><div class="text-xs text-zinc-500">{{ $holiday->reason }}</div></div>
-                        <form method="POST" action="{{ route('admin.closures.destroy', $holiday) }}">@csrf @method('DELETE')<button class="text-zinc-400 hover:text-rose-600"><x-icon name="x" class="size-4" /></button></form>
+                        <form method="POST" action="{{ route('admin.closures.destroy', $holiday) }}">@csrf @method('DELETE')<button class="text-zinc-500 hover:text-rose-600"><x-icon name="x" class="size-4" /></button></form>
                     </div>
                 @empty
-                    <p class="text-sm text-zinc-400">No upcoming closures.</p>
+                    <p class="text-sm text-zinc-500">No upcoming closures.</p>
                 @endforelse
             </div>
             <form method="POST" action="{{ route('admin.closures.store') }}" class="mt-5 space-y-3 border-t border-zinc-100 pt-5">

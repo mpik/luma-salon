@@ -5,7 +5,7 @@
 <table width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px">
 <tr><td align="center">
 <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden">
-    <tr><td style="background:#c54234;padding:24px 32px;color:#fff;font-size:20px;font-weight:bold">{{ $salon }}</td></tr>
+    <tr><td style="background:#2557e8;padding:24px 32px;color:#fff;font-size:20px;font-weight:bold">{{ $salon }}</td></tr>
     <tr><td style="padding:32px">
         <p style="margin:0 0 8px;font-size:18px;font-weight:bold">
             @switch($type)
@@ -25,7 +25,7 @@
             <tr><td style="padding:8px 0 0;border-top:1px solid #e4e4e7;font-weight:bold">Total</td><td style="padding:8px 0 0;border-top:1px solid #e4e4e7;text-align:right;font-weight:bold">{{ money($b->total()) }}</td></tr>
         </table>
         @if ($type !== 'cancelled')
-            <p style="margin:24px 0"><a href="{{ $manageUrl }}" style="background:#c54234;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold;display:inline-block">Reschedule or cancel</a></p>
+            <p style="margin:24px 0"><a href="{{ $manageUrl }}" style="background:#2557e8;color:#fff;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:bold;display:inline-block">Reschedule or cancel</a></p>
             <p style="margin:0;color:#71717a;font-size:13px">Free changes up to {{ \App\Models\Setting::get('cancel_limit_hours') }} hours before your appointment.</p>
         @endif
         <p style="margin:24px 0 0;color:#71717a;font-size:13px">{{ \App\Models\Setting::get('address') }} · {{ \App\Models\Setting::get('phone') }}</p>

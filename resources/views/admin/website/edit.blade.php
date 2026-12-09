@@ -3,7 +3,7 @@
         <x-slot:actions><a href="{{ route('home') }}" target="_blank" class="btn-secondary"><x-icon name="globe" class="size-4" /> Open website</a></x-slot:actions>
     </x-page-header>
     <x-errors />
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="card overflow-hidden lg:col-span-2">
             <div class="border-b border-zinc-100 px-5 py-3 font-semibold">Reviews</div>
             <ul class="divide-y divide-zinc-100">
@@ -14,7 +14,7 @@
                             <p class="mt-1 text-zinc-600">{{ $t->content }}</p>
                         </div>
                         <form method="POST" action="{{ route('admin.testimonials.toggle', $t) }}">@csrf @method('PATCH')<button class="btn-secondary btn-sm">{{ $t->is_published ? 'Hide' : 'Publish' }}</button></form>
-                        <form method="POST" action="{{ route('admin.testimonials.destroy', $t) }}" onsubmit="return confirm('Delete review?')">@csrf @method('DELETE')<button class="p-1.5 text-zinc-400 hover:text-rose-600"><x-icon name="trash" class="size-4" /></button></form>
+                        <form method="POST" action="{{ route('admin.testimonials.destroy', $t) }}" onsubmit="return confirm('Delete review?')">@csrf @method('DELETE')<button class="p-1.5 text-zinc-500 hover:text-rose-600"><x-icon name="trash" class="size-4" /></button></form>
                     </li>
                 @endforeach
             </ul>
@@ -35,7 +35,7 @@
                         <form method="POST" action="{{ route('admin.gallery.destroy', $img) }}" class="absolute top-1 right-1 hidden group-hover:block">@csrf @method('DELETE')<button class="rounded-full bg-white p-1 shadow"><x-icon name="x" class="size-4" /></button></form>
                     </div>
                 @empty
-                    <p class="col-span-2 text-sm text-zinc-400">No photos yet. The gallery section stays hidden until you add some.</p>
+                    <p class="col-span-2 text-sm text-zinc-500">No photos yet. The gallery section stays hidden until you add some.</p>
                 @endforelse
             </div>
             <form method="POST" action="{{ route('admin.gallery.store') }}" enctype="multipart/form-data" class="mt-4 space-y-2 border-t border-zinc-100 pt-4">

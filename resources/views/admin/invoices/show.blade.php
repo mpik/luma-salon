@@ -7,7 +7,7 @@
             @if ($invoice->booking)<a href="{{ route('admin.bookings.show', $invoice->booking) }}" class="btn-secondary">View booking</a>@endif
         </x-slot:actions>
     </x-page-header>
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="card overflow-x-auto lg:col-span-2">
             <table class="table-base">
                 <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th><th>Commission</th></tr></thead>
@@ -30,7 +30,7 @@
                 @forelse ($invoice->payments as $p)
                     <div class="flex justify-between border-b border-zinc-100 py-2 last:border-0"><div>{{ \App\Models\Payment::METHODS[$p->method] }}<div class="text-xs text-zinc-500">{{ $p->paid_at->format('M j, g:i A') }} {{ $p->reference }}</div></div><span class="font-medium tabular-nums">{{ money($p->amount) }}</span></div>
                 @empty
-                    <p class="text-zinc-400">No payments yet.</p>
+                    <p class="text-zinc-500">No payments yet.</p>
                 @endforelse
                 @if ($invoice->status === 'unpaid')
                     <div class="mt-3 flex justify-between font-semibold text-amber-700"><span>Balance due</span><span>{{ money($balance) }}</span></div>

@@ -11,57 +11,53 @@
     <meta property="og:description" content="{{ $s('tagline') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#faf7f5] font-sans text-zinc-900 antialiased">
+<body class="bg-canvas font-sans text-zinc-900">
     @if (config('salon.demo_mode'))
-        <div class="bg-zinc-900 px-4 py-2 text-center text-xs text-zinc-300">
-            Portfolio demo · fictional salon · <a href="{{ route('login') }}" class="font-medium text-white underline underline-offset-2">open the admin panel</a> (demo logins on the sign-in page)
+        <div class="px-4 pt-3 text-center text-xs text-zinc-500">
+            <span class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 shadow-(--shadow-panel)"><span class="size-1.5 rounded-full bg-amber-500"></span>Portfolio demo · fictional salon · <a href="{{ route('login') }}" class="font-medium text-zinc-900 underline underline-offset-2">open the admin panel</a></span>
         </div>
     @endif
-    <header x-data="{ open: false }" class="sticky top-0 z-40 border-b border-zinc-900/5 bg-[#faf7f5]/85 backdrop-blur">
-        <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-            <a href="{{ route('home') }}" class="flex items-center gap-2">
-                <span class="grid size-9 place-items-center rounded-full bg-brand-600 font-display text-lg font-semibold text-white">L</span>
-                <span class="hidden font-display text-lg font-semibold tracking-tight whitespace-nowrap sm:inline">{{ $s('salon_name') }}</span>
+    <header x-data="{ open: false }" class="sticky top-0 z-40 bg-canvas/85 backdrop-blur-md">
+        <div class="mx-auto flex h-20 max-w-6xl items-center gap-3 px-5">
+            <a href="{{ route('home') }}" class="flex h-12 shrink-0 items-center gap-2.5 rounded-full bg-white pr-4 pl-1.5 shadow-(--shadow-panel)">
+                <span class="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-600"><x-icon name="scissors" class="size-[18px]" /></span>
+                <span class="hidden text-[15px] font-medium tracking-tight whitespace-nowrap sm:inline">{{ $s('salon_name') }}</span>
             </a>
-            <nav class="hidden items-center gap-8 text-sm font-medium text-zinc-600 md:flex">
-                <a href="{{ route('home') }}#services" class="hover:text-zinc-900">Services</a>
-                <a href="{{ route('home') }}#team" class="hover:text-zinc-900">Team</a>
-                <a href="{{ route('home') }}#reviews" class="hover:text-zinc-900">Reviews</a>
-                <a href="{{ route('home') }}#visit" class="hover:text-zinc-900">Visit</a>
+            <nav class="mx-auto hidden items-center gap-1 rounded-full bg-white p-1.5 text-sm shadow-(--shadow-panel) md:flex">
+                @foreach (['services' => 'Services', 'team' => 'Team', 'reviews' => 'Reviews', 'visit' => 'Visit'] as $id => $label)
+                    <a href="{{ route('home') }}#{{ $id }}" class="rounded-full px-4 py-2 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900">{{ $label }}</a>
+                @endforeach
             </nav>
-            <div class="flex items-center gap-2">
-                <a href="{{ route('book') }}" class="btn-primary rounded-full px-5 whitespace-nowrap">Book now</a>
-                <button @click="open = !open" class="p-2 md:hidden"><x-icon name="menu" class="size-6" /></button>
+            <div class="ml-auto flex items-center gap-2 md:ml-0">
+                <a href="{{ route('book') }}" class="btn-primary h-12 px-6">Book now</a>
+                <button @click="open = !open" class="grid size-12 place-items-center rounded-full bg-white shadow-(--shadow-panel) md:hidden" aria-label="Menu"><x-icon name="menu" class="size-5" /></button>
             </div>
         </div>
-        <nav x-show="open" x-cloak class="border-t border-zinc-200 px-5 py-3 text-sm font-medium md:hidden">
+        <nav x-show="open" x-cloak class="mx-5 mb-3 rounded-3xl bg-white p-2 text-sm shadow-(--shadow-float) md:hidden">
             @foreach (['services' => 'Services', 'team' => 'Team', 'reviews' => 'Reviews', 'visit' => 'Visit'] as $id => $label)
-                <a href="{{ route('home') }}#{{ $id }}" @click="open = false" class="block py-2">{{ $label }}</a>
+                <a href="{{ route('home') }}#{{ $id }}" @click="open = false" class="block rounded-2xl px-4 py-3 hover:bg-zinc-50">{{ $label }}</a>
             @endforeach
         </nav>
     </header>
 
     {{ $slot }}
 
-    <footer class="mt-24 bg-zinc-950 text-zinc-400">
-        <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
-            <div class="md:col-span-2">
-                <div class="font-display text-xl font-semibold text-white">{{ $s('salon_name') }}</div>
-                <p class="mt-3 max-w-sm text-sm">{{ $s('tagline') }}. Book online 24/7, get reminders, and reschedule with one click.</p>
+    <footer class="mx-auto mt-6 max-w-6xl px-5 pb-8">
+        <div class="panel flex flex-col gap-6 p-8 md:flex-row md:items-start md:justify-between">
+            <div>
+                <div class="text-lg font-medium tracking-tight">{{ $s('salon_name') }}</div>
+                <p class="mt-2 max-w-sm text-sm text-zinc-500">{{ $s('tagline') }}. Book online 24/7, get reminders, and reschedule with one click.</p>
             </div>
-            <div class="text-sm">
-                <div class="mb-3 font-semibold text-white">Visit</div>
-                <p>{{ $s('address') }}</p>
-                <p class="mt-2">{{ $s('phone') }}<br>{{ $s('email') }}</p>
-            </div>
-            <div class="text-sm">
-                <div class="mb-3 font-semibold text-white">Links</div>
-                <a href="{{ route('book') }}" class="block py-1 hover:text-white">Book an appointment</a>
-                <a href="{{ route('home') }}#services" class="block py-1 hover:text-white">Prices</a>
-                <a href="{{ route('login') }}" class="block py-1 hover:text-white">Staff login</a>
+            <div class="flex gap-12 text-sm">
+                <div><div class="eyebrow mb-3">Visit</div><p class="text-zinc-600">{{ $s('address') }}</p><p class="mt-1 text-zinc-600">{{ $s('phone') }}</p></div>
+                <div><div class="eyebrow mb-3">Links</div>
+                    <a href="{{ route('book') }}" class="block py-0.5 text-zinc-600 hover:text-zinc-900">Book</a>
+                    <a href="{{ route('home') }}#services" class="block py-0.5 text-zinc-600 hover:text-zinc-900">Prices</a>
+                    <a href="{{ route('login') }}" class="block py-0.5 text-zinc-600 hover:text-zinc-900">Staff login</a>
+                </div>
             </div>
         </div>
-        <div class="border-t border-white/10 py-5 text-center text-xs">© {{ date('Y') }} {{ $s('salon_name') }}. All rights reserved.</div>
+        <div class="py-5 text-center text-xs text-zinc-500">© {{ date('Y') }} {{ $s('salon_name') }} · demo project</div>
     </footer>
 </body>
 </html>

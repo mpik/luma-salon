@@ -21,7 +21,7 @@
                                     <div class="font-medium text-zinc-900">{{ $service->name }}</div>
                                     <div class="max-w-md truncate text-xs text-zinc-500">{{ $service->description }}</div>
                                 </td>
-                                <td class="whitespace-nowrap">{{ $service->durationLabel() }}@if($service->buffer_min)<span class="text-xs text-zinc-400"> +{{ $service->buffer_min }}m</span>@endif</td>
+                                <td class="whitespace-nowrap">{{ $service->durationLabel() }}@if($service->buffer_min)<span class="text-xs text-zinc-500"> +{{ $service->buffer_min }}m</span>@endif</td>
                                 <td class="font-medium tabular-nums">{{ money($service->price) }}</td>
                                 <td>{{ $service->staff_count }}</td>
                                 <td>@if ($service->is_active)<x-badge color="emerald">Active</x-badge>@else<x-badge>Inactive</x-badge>@endif</td>
@@ -34,7 +34,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="6" class="py-6 text-center text-zinc-400">No services in this category yet.</td></tr>
+                            <tr><td colspan="6" class="py-6 text-center text-zinc-500">No services in this category yet.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

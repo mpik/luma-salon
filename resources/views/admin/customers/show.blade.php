@@ -6,7 +6,7 @@
             <div class="card p-5"><div class="text-sm text-zinc-500">{{ $label }}</div><div class="mt-1 truncate text-xl font-semibold">{{ $value }}</div></div>
         @endforeach
     </div>
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="card overflow-x-auto lg:col-span-2">
             <div class="border-b border-zinc-100 px-5 py-3 font-semibold">Booking history</div>
             <table class="table-base">

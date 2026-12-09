@@ -25,7 +25,7 @@
                         <td><x-badge :color="['paid' => 'emerald', 'unpaid' => 'amber', 'void' => 'zinc'][$inv->status]">{{ ucfirst($inv->status) }}</x-badge></td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="py-10 text-center text-zinc-400">No invoices yet.</td></tr>
+                    <tr><td colspan="6" class="py-10 text-center text-zinc-500">No invoices yet.</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -13,7 +13,7 @@
             get paid() { return this.payments.reduce((s, p) => s + (Number(p.amount) || 0), 0) },
             get balance() { return Math.round((this.total - this.paid) * 100) / 100 },
             fmt(v) { return '{{ \App\Models\Setting::get('currency_symbol') }}' + Number(v).toFixed(2) },
-          }" x-init="payments[0].amount = total" class="grid gap-6 lg:grid-cols-3">
+          }" x-init="payments[0].amount = total" class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         @csrf
         <div class="space-y-6 lg:col-span-2">
             <div class="card p-6">
@@ -25,7 +25,7 @@
                             <input :name="`items[${i}][description]`" x-model="item.description" class="input col-span-6" required>
                             <input :name="`items[${i}][qty]`" x-model.number="item.qty" type="number" min="1" class="input col-span-2" required>
                             <input :name="`items[${i}][unit_price]`" x-model.number="item.unit_price" type="number" step="0.01" min="0" class="input col-span-3" required>
-                            <button type="button" @click="items.splice(i, 1)" x-show="items.length > 1" class="col-span-1 text-zinc-400 hover:text-rose-600"><x-icon name="x" class="size-4" /></button>
+                            <button type="button" @click="items.splice(i, 1)" x-show="items.length > 1" class="col-span-1 text-zinc-500 hover:text-rose-600"><x-icon name="x" class="size-4" /></button>
                         </div>
                     </template>
                 </div>
@@ -41,7 +41,7 @@
                             </select>
                             <input :name="`payments[${i}][amount]`" x-model.number="p.amount" type="number" step="0.01" min="0.01" class="input col-span-3">
                             <input :name="`payments[${i}][reference]`" x-model="p.reference" placeholder="Reference (optional)" class="input col-span-4">
-                            <button type="button" @click="payments.splice(i, 1)" class="col-span-1 text-zinc-400 hover:text-rose-600"><x-icon name="x" class="size-4" /></button>
+                            <button type="button" @click="payments.splice(i, 1)" class="col-span-1 text-zinc-500 hover:text-rose-600"><x-icon name="x" class="size-4" /></button>
                         </div>
                     </template>
                 </div>

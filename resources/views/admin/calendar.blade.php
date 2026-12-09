@@ -26,7 +26,7 @@
                 <div class="h-16 border-b border-zinc-200"></div>
                 <div class="relative" style="height: {{ $height }}px">
                     @for ($h = $open; $h < $close; $h++)
-                        <div class="absolute right-2 -translate-y-1/2 text-xs text-zinc-400" style="top: {{ ($h - $open) * 60 * $pxPerMin }}px">{{ date('g A', mktime($h, 0)) }}</div>
+                        <div class="absolute right-2 -translate-y-1/2 text-xs text-zinc-500" style="top: {{ ($h - $open) * 60 * $pxPerMin }}px">{{ date('g A', mktime($h, 0)) }}</div>
                     @endfor
                 </div>
             </div>

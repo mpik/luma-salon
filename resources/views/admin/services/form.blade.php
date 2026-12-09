@@ -2,12 +2,12 @@
     <x-page-header :title="$service->exists ? 'Edit '.$service->name : 'New service'" />
     <x-errors />
 
-    <form method="POST" action="{{ $service->exists ? route('admin.services.update', $service) : route('admin.services.store') }}" class="grid gap-6 lg:grid-cols-3">
+    <form method="POST" action="{{ $service->exists ? route('admin.services.update', $service) : route('admin.services.store') }}" class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         @csrf
         @if ($service->exists) @method('PUT') @endif
 
         <div class="card space-y-5 p-6 lg:col-span-2">
-            <div class="grid gap-5 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div class="sm:col-span-2">
                     <label class="label" for="name">Service name</label>
                     <input id="name" name="name" value="{{ old('name', $service->name) }}" class="input" required>

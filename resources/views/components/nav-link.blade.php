@@ -4,6 +4,6 @@
     'bg-brand-50 text-brand-700' => $active,
     'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900' => ! $active,
 ])>
-    <x-icon :name="$icon" @class(['size-5 shrink-0', 'text-brand-600' => $active, 'text-zinc-400 group-hover:text-zinc-600' => ! $active]) />
+    <x-icon :name="$icon" @class(['size-5 shrink-0', 'text-brand-600' => $active, 'text-zinc-500 group-hover:text-zinc-600' => ! $active]) />
     {{ $slot }}
 </a>

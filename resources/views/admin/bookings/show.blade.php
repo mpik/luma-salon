@@ -13,10 +13,10 @@
         </x-slot:actions>
     </x-page-header>
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
             <div class="card p-6">
-                <div class="grid gap-6 sm:grid-cols-3">
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
                     <div><div class="text-xs font-medium text-zinc-500 uppercase">Date</div><div class="mt-1 font-semibold">{{ $booking->start_at->format('D, M j, Y') }}</div></div>
                     <div><div class="text-xs font-medium text-zinc-500 uppercase">Time</div><div class="mt-1 font-semibold">{{ $booking->start_at->format('g:i A') }} – {{ $booking->end_at->format('g:i A') }}</div></div>
                     <div><div class="text-xs font-medium text-zinc-500 uppercase">Stylist</div><div class="mt-1 flex items-center gap-2 font-semibold"><span class="size-2.5 rounded-full" style="background: {{ $booking->staff->calendar_color }}"></span>{{ $booking->staff->name }}</div></div>
@@ -68,9 +68,9 @@
                     @foreach ($log as $entry)
                         <li class="flex gap-3"><span class="mt-1.5 size-2 shrink-0 rounded-full bg-zinc-300"></span>
                             <div><span class="font-medium">{{ $entry->user?->name ?? 'Customer' }}</span> <span class="text-zinc-600">{{ str_replace('_', ' ', $entry->action) }}@if (isset($entry->details['to'])) → {{ is_string($entry->details['to']) && strlen($entry->details['to']) > 12 ? \Carbon\Carbon::parse($entry->details['to'])->format('M j, g:i A') : str_replace('_', '-', $entry->details['to']) }}@endif</span>
-                                <div class="text-xs text-zinc-400">{{ $entry->created_at->format('M j, Y g:i A') }}</div></div></li>
+                                <div class="text-xs text-zinc-500">{{ $entry->created_at->format('M j, Y g:i A') }}</div></div></li>
                     @endforeach
-                    <li class="flex gap-3"><span class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-400"></span><div><span class="font-medium">Booked</span> <span class="text-zinc-600">via {{ str_replace('_', '-', $booking->source) }}</span><div class="text-xs text-zinc-400">{{ $booking->created_at->format('M j, Y g:i A') }}</div></div></li>
+                    <li class="flex gap-3"><span class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-400"></span><div><span class="font-medium">Booked</span> <span class="text-zinc-600">via {{ str_replace('_', '-', $booking->source) }}</span><div class="text-xs text-zinc-500">{{ $booking->created_at->format('M j, Y g:i A') }}</div></div></li>
                 </ol>
             </div>
         </div>
@@ -79,8 +79,8 @@
             <div class="card p-6 text-sm">
                 <h2 class="mb-3 font-semibold">Customer</h2>
                 <div class="space-y-2 text-zinc-600">
-                    <div class="flex items-center gap-2"><x-icon name="phone" class="size-4 text-zinc-400" /> {{ $booking->customer->phone }}</div>
-                    @if ($booking->customer->email)<div class="flex items-center gap-2"><x-icon name="mail" class="size-4 text-zinc-400" /> {{ $booking->customer->email }}</div>@endif
+                    <div class="flex items-center gap-2"><x-icon name="phone" class="size-4 text-zinc-500" /> {{ $booking->customer->phone }}</div>
+                    @if ($booking->customer->email)<div class="flex items-center gap-2"><x-icon name="mail" class="size-4 text-zinc-500" /> {{ $booking->customer->email }}</div>@endif
                 </div>
                 @if ($booking->customer->notes)<div class="mt-3 rounded-lg bg-zinc-50 p-3 text-zinc-700">{{ $booking->customer->notes }}</div>@endif
                 @if ($canFrontDesk)<a href="{{ route('admin.customers.show', $booking->customer) }}" class="mt-4 inline-block font-medium text-brand-600 hover:underline">Full profile →</a>@endif
@@ -93,7 +93,7 @@
                         <x-badge :color="$h->statusColor()">{{ str_replace('_', '-', $h->status) }}</x-badge>
                     </div>
                 @empty
-                    <p class="text-zinc-400">First visit 🎉</p>
+                    <p class="text-zinc-500">First visit 🎉</p>
                 @endforelse
             </div>
         </div>
