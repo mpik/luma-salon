@@ -26,3 +26,7 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /public/uploads
+
+# deploy artifacts (contain .env / DB dump)
+*.zip
+/database/sql/
