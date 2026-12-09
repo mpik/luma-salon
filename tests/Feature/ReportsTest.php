@@ -58,4 +58,16 @@ class ReportsTest extends TestCase
 
         $this->actingAs(User::where('role', 'receptionist')->first())->get('/admin/reports')->assertForbidden();
     }
+
+    public function test_demo_refresher_moves_data_forward_by_whole_weeks(): void
+    {
+        $before = DB::table('bookings')->max('start_at');
+        $weekdayBefore = DB::table('bookings')->selectRaw('DAYOFWEEK(start_at) d')->orderBy('id')->value('d');
+        \Carbon\Carbon::setTestNow(now()->addDays(16));
+
+        $this->assertSame(14, app(\App\Services\DemoRefresher::class)->refresh());
+        $this->assertSame(\Carbon\Carbon::parse($before)->addDays(14)->toDateTimeString(), DB::table('bookings')->max('start_at'));
+        $this->assertSame($weekdayBefore, DB::table('bookings')->selectRaw('DAYOFWEEK(start_at) d')->orderBy('id')->value('d'));
+        $this->assertSame(0, app(\App\Services\DemoRefresher::class)->refresh());
+    }
 }

@@ -162,8 +162,9 @@ class InvoiceController extends Controller
     private function nextNumber(): string
     {
         $prefix = 'INV-'.now()->format('Ym').'-';
-        $last = Invoice::where('invoice_no', 'like', $prefix.'%')->lockForUpdate()->orderByDesc('invoice_no')->value('invoice_no');
-        $seq = $last ? ((int) substr($last, -4)) + 1 : 1;
+        $last = Invoice::where('invoice_no', 'like', $prefix.'%')->lockForUpdate()
+            ->selectRaw("MAX(CAST(SUBSTRING_INDEX(invoice_no, '-', -1) AS UNSIGNED)) AS seq")->value('seq');
+        $seq = ((int) $last) + 1;
 
         return $prefix.str_pad((string) $seq, 4, '0', STR_PAD_LEFT);
     }

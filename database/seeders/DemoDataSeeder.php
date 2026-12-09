@@ -129,6 +129,7 @@ class DemoDataSeeder extends Seeder
         }
 
         $this->testimonials();
+        \App\Models\Setting::put(['demo_anchor_date' => CarbonImmutable::today()->toDateString()]);
     }
 
     private function pickServices(Staff $member)
