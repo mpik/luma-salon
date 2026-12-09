@@ -3,7 +3,7 @@
 A complete, production-style booking system for a single hair & beauty salon, built with **Laravel 13, MySQL, Tailwind CSS and Alpine.js**.
 It covers the whole business: a marketing landing page with live online booking, a staff admin panel with calendar and checkout, and SQL-powered business reports.
 
-> Portfolio project. "Luma Hair & Beauty" is a fictional salon; all customer data is generated.
+> **Demo / portfolio project.** This is not a real product or a live business. "Luma Hair & Beauty" is a fictional salon, and every customer, booking and invoice is generated sample data. Demo logins use the password `password`.
 
 ![Landing page](docs/screenshots/01-landing-hero.png)
 
