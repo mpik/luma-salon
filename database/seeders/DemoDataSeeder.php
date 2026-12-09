@@ -27,8 +27,8 @@ class DemoDataSeeder extends Seeder
 
         // Customers: a loyal core that comes back often + many occasional visitors
         $customerIds = [];
-        for ($i = 0; $i < 320; $i++) {
-            $created = CarbonImmutable::now()->subDays(mt_rand(1, 200));
+        for ($i = 0; $i < 420; $i++) {
+            $created = CarbonImmutable::now()->subDays(mt_rand(1, 400));
             $customerIds[] = DB::table('customers')->insertGetId([
                 'name' => $faker->firstName(mt_rand(0, 100) < 78 ? 'female' : 'male').' '.$faker->lastName(),
                 'phone' => '(718) 555-'.str_pad((string) (1000 + $i), 4, '0', STR_PAD_LEFT),
@@ -37,12 +37,12 @@ class DemoDataSeeder extends Seeder
                 'created_at' => $created, 'updated_at' => $created,
             ]);
         }
-        $loyal = array_slice($customerIds, 0, 140);
+        $loyal = array_slice($customerIds, 0, 170);
 
         $staff = Staff::with(['schedules', 'services'])->get();
         $cashier = User::where('role', 'receptionist')->value('id');
         $hours = BusinessHour::all()->keyBy('weekday');
-        $start = CarbonImmutable::today()->subDays(182);
+        $start = CarbonImmutable::today()->subDays(395);
         $end = CarbonImmutable::today()->addDays(14);
         $invoiceSeq = [];
 
@@ -61,7 +61,7 @@ class DemoDataSeeder extends Seeder
             };
             if ($day->month === 12) $fill += 0.06;
             if (! $isPast && ! $isToday) $fill -= 0.25 + 0.02 * $day->diffInDays(CarbonImmutable::today());
-            $fill += ($day->diffInDays($start) / 182) * 0.1; // business is growing
+            $fill += ($day->diffInDays($start) / 395) * 0.12; // business is growing
 
             foreach ($staff as $member) {
                 $shift = $member->schedules->firstWhere('weekday', $day->dayOfWeek);

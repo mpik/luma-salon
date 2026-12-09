@@ -71,8 +71,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
         Route::post('invoices/{invoice}/void', [Admin\InvoiceController::class, 'void'])->name('invoices.void');
     });
 
-    // Owner only: salon setup
+    // Owner only: reports & salon setup
     Route::middleware('role:owner')->group(function () {
+        Route::get('reports', [Admin\ReportController::class, 'index'])->name('reports.index');
+        Route::get('reports/export/{type}', [Admin\ReportController::class, 'export'])->name('reports.export');
+
         Route::resource('services', Admin\ServiceController::class)->except('show');
         Route::post('service-categories', [Admin\ServiceController::class, 'storeCategory'])->name('service-categories.store');
 
